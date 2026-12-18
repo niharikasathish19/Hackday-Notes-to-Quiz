@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes to Quiz</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(160deg, #fff6e5 0%, #ffe8cc 48%, #e0f7fa 100%);
+      --surface: rgba(255, 255, 255, 0.86);
+      --text: #2d2438;
+      --muted: #655975;
+      --border: #f3d5b5;
+      --primary: #ff7b54;
+      --primary-hover: #ff6236;
+      --accent-soft: #fff1e6;
+      --option-bg: rgba(255, 255, 255, 0.84);
+      --correct-bg: #dcfce7;
+      --correct-border: #22c55e;
+      --wrong-bg: #ffe4e6;
+      --wrong-border: #f43f5e;
+      --shadow: 0 14px 36px rgba(45, 36, 56, 0.1);
+      --glow-a: rgba(255, 190, 118, 0.45);
+      --glow-b: rgba(162, 210, 255, 0.45);
+      --hill-1: rgba(255, 214, 165, 0.55);
+      --hill-2: rgba(253, 186, 116, 0.45);
+    }
+
+    /* Spring */
+    [data-season="spring"] {
+      --bg-gradient: linear-gradient(160deg, #ffeef6 0%, #ffdbe9 45%, #dcfce7 100%);
+      --border: #f5b8d1;
+      --primary: #ec4899;
+      --primary-hover: #db2777;
+      --accent-soft: #fdf2f8;
+      --glow-a: rgba(244, 114, 182, 0.36);
+      --glow-b: rgba(110, 231, 183, 0.38);
+      --hill-1: rgba(187, 247, 208, 0.65);
+      --hill-2: rgba(251, 207, 232, 0.62);
+    }
+
+    /* Summer */
+    [data-season="summer"] {
+      --bg-gradient: linear-gradient(160deg, #fef9c3 0%, #fde68a 42%, #bae6fd 100%);
+      --border: #fbbf24;
+      --primary: #f97316;
+      --primary-hover: #ea580c;
+      --accent-soft: #fff7ed;
+      --glow-a: rgba(250, 204, 21, 0.5);
+      --glow-b: rgba(56, 189, 248, 0.4);
+      --hill-1: rgba(125, 211, 252, 0.55);
+      --hill-2: rgba(56, 189, 248, 0.45);
+    }
+
+    /* Autumn */
+    [data-season="autumn"] {
+      --bg-gradient: linear-gradient(160deg, #fff3e0 0%, #fed7aa 48%, #fde68a 100%);
+      --border: #fb923c;
+      --primary: #d97706;
+      --primary-hover: #b45309;
+      --accent-soft: #ffedd5;
+      --glow-a: rgba(251, 146, 60, 0.42);
+      --glow-b: rgba(245, 158, 11, 0.36);
+      --hill-1: rgba(253, 186, 116, 0.65);
+      --hill-2: rgba(245, 158, 11, 0.42);
+    }
+
+    /* Christmas */
+    [data-season="christmas"] {
+      --bg-gradient: linear-gradient(160deg, #ffe4e6 0%, #fecdd3 38%, #d1fae5 100%);
+      --border: #fb7185;
+      --primary: #e11d48;
+      --primary-hover: #be123c;
+      --accent-soft: #fff1f2;
+      --glow-a: rgba(244, 63, 94, 0.3);
+      --glow-b: rgba(52, 211, 153, 0.34);
+      --hill-1: rgba(167, 243, 208, 0.62);
+      --hill-2: rgba(255, 255, 255, 0.68);
+    }
+
+    /* Winter */
+    [data-season="winter"] {
+      --bg-gradient: linear-gradient(160deg, #e0f2fe 0%, #dbeafe 50%, #ede9fe 100%);
+      --border: #93c5fd;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent-soft: #eff6ff;
+      --glow-a: rgba(147, 197, 253, 0.48);
+      --glow-b: rgba(196, 181, 253, 0.42);
+      --hill-1: rgba(224, 242, 254, 0.78);
+      --hill-2: rgba(191, 219, 254, 0.62);
+    }
+
+    /* Dark Mode Overrides */
+    [data-theme="dark"] {
+      --surface: rgba(20, 25, 42, 0.84);
+      --text: #f8fafc;
+      --muted: #b8c2dc;
+      --option-bg: rgba(15, 23, 42, 0.78);
+      --correct-bg: rgba(20, 83, 45, 0.78);
+      --correct-border: #4ade80;
+      --wrong-bg: rgba(127, 29, 29, 0.78);
+      --wrong-border: #fb7185;
+      --shadow: 0 18px 42px rgba(0, 0, 0, 0.44);
+    }
+
+    [data-theme="dark"][data-season="spring"] {
+      --bg-gradient: linear-gradient(160deg, #2d1629 0%, #1d1a30 52%, #112925 100%);
+      --border: #7a355b;
+      --primary: #f472b6;
+      --primary-hover: #ec4899;
+      --accent-soft: rgba(244, 114, 182, 0.16);
+      --glow-a: rgba(244, 114, 182, 0.22);
+      --glow-b: rgba(52, 211, 153, 0.18);
+      --hill-1: rgba(55, 28, 52, 0.65);
+      --hill-2: rgba(24, 52, 48, 0.65);
+    }
+
+    [data-theme="dark"][data-season="summer"] {
+      --bg-gradient: linear-gradient(160deg, #2d1d0f 0%, #1b243b 52%, #0e2d3b 100%);
+      --border: #9a5b13;
+      --primary: #fb923c;
+      --primary-hover: #f97316;
+      --accent-soft: rgba(251, 146, 60, 0.16);
+      --glow-a: rgba(251, 191, 36, 0.22);
+      --glow-b: rgba(56, 189, 248, 0.22);
+      --hill-1: rgba(14, 58, 79, 0.68);
+      --hill-2: rgba(22, 78, 99, 0.58);
+    }
+
+    [data-theme="dark"][data-season="autumn"] {
+      --bg-gradient: linear-gradient(160deg, #2d180e 0%, #261b18 52%, #1e1824 100%);
+      --border: #9a4a12;
+      --primary: #f59e0b;
+      --primary-hover: #d97706;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --glow-a: rgba(245, 158, 11, 0.22);
+      --glow-b: rgba(234, 88, 12, 0.18);
+      --hill-1: rgba(66, 32, 16, 0.68);
+      --hill-2: rgba(88, 42, 18, 0.55);
+    }
+
+    [data-theme="dark"][data-season="christmas"] {
+      --bg-gradient: linear-gradient(160deg, #2d111a 0%, #182320 52%, #11241c 100%);
+      --border: #9f1239;
+      --primary: #fb7185;
+      --primary-hover: #f43f5e;
+      --accent-soft: rgba(251, 113, 133, 0.16);
+      --glow-a: rgba(244, 63, 94, 0.22);
+      --glow-b: rgba(16, 185, 129, 0.22);
+      --hill-1: rgba(19, 49, 39, 0.72);
+      --hill-2: rgba(58, 22, 34, 0.62);
+    }
+
+    [data-theme="dark"][data-season="winter"] {
+      --bg-gradient: linear-gradient(160deg, #0b1326 0%, #16264f 52%, #24193f 100%);
+      --border: #385894;
+      --primary: #60a5fa;
+      --primary-hover: #3b82f6;
+      --accent-soft: rgba(96, 165, 250, 0.16);
+      --glow-a: rgba(96, 165, 250, 0.22);
+      --glow-b: rgba(167, 139, 250, 0.2);
+      --hill-1: rgba(30, 58, 110, 0.62);
+      --hill-2: rgba(45, 36, 92, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      width: 100%;
+      font-family: "Quicksand", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.55;
+      transition: background 0.45s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    /* Rich Layered Background Scenery */
+    #seasonalBackdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-glow {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(65px);
+      animation: driftGlow 14s ease-in-out infinite alternate;
+    }
+
+    .glow-1 {
+      width: 46vw;
+      height: 46vw;
+      max-width: 620px;
+      max-height: 620px;
+      top: -120px;
+      right: -80px;
+      background: var(--glow-a);
+    }
+
+    .glow-2 {
+      width: 42vw;
+      height: 42vw;
+      max-width: 560px;
+      max-height: 560px;
+      bottom: -80px;
+      left: -100px;
+      background: var(--glow-b);
+      animation-delay: -5s;
+    }
+
+    .glow-3 {
+      width: 32vw;
+      height: 32vw;
+      max-width: 420px;
+      max-height: 420px;
+      top: 38%;
+      left: 42%;
+      background: var(--glow-a);
+      opacity: 0.55;
+      animation-delay: -9s;
+    }
+
+    @keyframes driftGlow {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(28px, -22px) scale(1.08); }
+    }
+
+    .hills-svg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 240px;
+      display: block;
+    }
+
+    .hill-back { fill: var(--hill-1); transition: fill 0.4s ease; }
+    .hill-front { fill: var(--hill-2); transition: fill 0.4s ease; }
+
+    .garland-lights {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: none;
+      justify-content: space-around;
+      padding: 0 12px;
+    }
+
+    [data-season="christmas"] .garland-lights { display: flex; }
+
+    .bulb {
+      width: 12px;
+      height: 16px;
+      border-radius: 50% 50% 60% 60%;
+      margin-top: 2px;
+      animation: twinkle 1.8s ease-in-out infinite alternate;
+    }
+    .bulb:nth-child(4n+1) { background: #fb7185; box-shadow: 0 0 12px #fb7185; }
+    .bulb:nth-child(4n+2) { background: #34d399; box-shadow: 0 0 12px #34d399; animation-delay: 0.4s; }
+    .bulb:nth-child(4n+3) { background: #fbbf24; box-shadow: 0 0 12px #fbbf24; animation-delay: 0.8s; }
+    .bulb:nth-child(4n)   { background: #60a5fa; box-shadow: 0 0 12px #60a5fa; animation-delay: 1.2s; }
+
+    @keyframes twinkle {
+      from { opacity: 0.45; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1.08); }
+    }
+
+    #seasonalLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .season-particle {
+      position: absolute;
+      top: -40px;
+      user-select: none;
+      opacity: 0.78;
+      animation: floatDown linear infinite;
+    }
+
+    @keyframes floatDown {
+      0% { transform: translateY(-40px) translateX(0px) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.82; }
+      88% { opacity: 0.82; }
+      100% { transform: translateY(108vh) translateX(36px) rotate(320deg); opacity: 0; }
+    }
+
+    @keyframes gentlePop {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .season-particle, .bg-glow, .bulb { animation: none; }
+      .season-particle { display: none; }
+      .card, .question-card { animation: none !important; }
+    }
+
+    /* Full-Screen Scrollable App Shell */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: 26px 32px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 20px 26px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1, h2, h3 { margin: 0; }
+    h1 { font-size: 1.85rem; letter-spacing: -0.02em; }
+    h2 { font-size: 1.3rem; }
+
+    .season-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--primary);
+    }
+
+    .season-subtitle {
+      font-size: 0.96rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    select {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--option-bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Quick Hero Stats Banner */
+    .hero-banner {
+      display: grid;
+      grid-template-columns: 1.3fr repeat(3, minmax(150px, 0.7fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .hero-intro {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .stat-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 20px 22px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    /* Two-Column Spacious Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(360px, 1fr) minmax(440px, 1.35fr);
+      gap: 26px;
+      align-items: start;
+    }
+
+    @media (max-width: 1020px) {
+      .hero-banner { grid-template-columns: 1fr 1fr; }
+      .hero-intro { grid-column: 1 / -1; }
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell { padding: 16px 14px 40px; gap: 20px; }
+      .hero-banner { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      animation: gentlePop 0.35s ease;
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+
+    input[type="password"],
+    input[type="url"],
+    input[type="file"],
+    textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: var(--option-bg);
+      color: var(--text);
+      font: inherit;
+      margin-bottom: 16px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    textarea { min-height: 220px; resize: vertical; }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .options-grid select {
+      width: 100%;
+      border-radius: 14px;
+      padding: 11px 14px;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font: inherit;
+      font-weight: 700;
+      transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:hover:not(:disabled) { transform: translateY(-1px); }
+    button:active:not(:disabled) { transform: translateY(0px) scale(0.98); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: var(--option-bg);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 0.94rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .error { color: #e11d48; }
+
+    /* Quiz Progress & Timer Bar */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .empty-quiz {
+      padding: 46px 22px;
+      border: 2px dashed var(--border);
+      border-radius: 20px;
+      text-align: center;
+      background: var(--accent-soft);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .question-card {
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+      background: var(--option-bg);
+      animation: gentlePop 0.3s ease;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 15px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      cursor: pointer;
+      font-weight: 500;
+      margin-bottom: 0;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .option-label:hover {
+      border-color: var(--primary);
+      transform: translateX(3px);
+    }
+
+    .option-label.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      font-weight: 700;
+    }
+
+    .option-label.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--accent-soft);
+      font-size: 0.94rem;
+    }
+
+    .history-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .muted { color: var(--muted); font-size: 0.94rem; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 8px 0 12px;
+    }
+  </style>
+</head>
+<body>
+  <div id="seasonalBackdrop" aria-hidden="true">
+    <div class="garland-lights">
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    </div>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-glow glow-3"></div>
+    <svg class="hills-svg" viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <path class="hill-back" d="M0,125 C240,40 480,195 740,115 C1000,40 1220,170 1440,95 L1440,240 L0,240 Z"></path>
+      <path class="hill-front" d="M0,175 C280,100 540,220 860,150 C1120,90 1290,190 1440,145 L1440,240 L0,240 Z"></path>
+    </svg>
+  </div>
+
+  <div id="seasonalLayer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header>
+      <div class="brand">
+        <div id="seasonGreeting" class="season-subtitle" style="font-weight: 700; color: var(--primary);"></div>
+        <div class="title-row">
+          <h1>Notes to Quiz</h1>
+          <span id="seasonBadge" class="season-pill"></span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <select id="seasonSelect" aria-label="Choose Season Theme">
+          <option value="auto">Auto Season</option>
+          <option value="spring">Spring</option>
+          <option value="summer">Summer</option>
+          <option value="autumn">Autumn</option>
+          <option value="christmas">Christmas</option>
+          <option value="winter">Winter</option>
+        </select>
+        <button id="themeToggle" class="btn-secondary" type="button">Dark Mode</button>
+      </div>
+    </header>
+
+    <section class="hero-banner">
+      <div class="card hero-intro">
+        <div>
+          <h2 style="margin-bottom: 6px;">Turn Notes &amp; Videos Into Practice Quizzes</h2>
+          <p class="muted" style="margin: 0;">
+            Paste class notes, long video transcripts, a YouTube link, or upload audio/video files to practice right away.
+          </p>
+        </div>
+        <div class="action-row">
+          <a href="#studySection" style="text-decoration: none;">
+            <button type="button" class="btn-primary">Start Studying ↓</button>
+          </a>
+          <a href="#historySection" style="text-decoration: none;">
+            <button type="button" class="btn-secondary">View Score History ↓</button>
+          </a>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Quizzes Taken</span>
+        <span id="statTaken" class="stat-value">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Average Score</span>
+        <span id="statAverage" class="stat-value">0%</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Best Score</span>
+        <span id="statBest" class="stat-value">0%</span>
+      </div>
+    </section>
+
+    <main id="studySection" class="workspace">
+      <section class="card">
+        <div class="section-head">
+          <h2>1. Study Material</h2>
+          <button id="sampleNotesBtn" class="btn-secondary" type="button">Load Sample Notes</button>
+        </div>
+
+        <label for="notesInput">Class Notes or Long Video Voice Transcript</label>
+        <textarea id="notesInput" placeholder="Paste your class notes or video voice transcript here..."></textarea>
+
+        <label for="videoUrl">Video URL (YouTube or direct video/audio URL)</label>
+        <input id="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+
+        <label for="fileInput">Or Upload Notes / Audio / Video File</label>
+        <input id="fileInput" type="file" accept=".txt,.md,.csv,.srt,.vtt,.pdf,.mp3,.wav,.m4a,.ogg,.aac,.mp4,.webm,.mov,.mkv" />
+
+        <div class="options-grid">
+          <div>
+            <label for="questionCount">Questions</label>
+            <select id="questionCount">
+              <option value="3">3 Questions</option>
+              <option value="5" selected>5 Questions</option>
+              <option value="8">8 Questions</option>
+            </select>
+          </div>
+          <div>
+            <label for="difficultySelect">Difficulty</label>
+            <select id="difficultySelect">
+              <option value="Easy">Easy</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="generateBtn" class="btn-primary" type="button">Generate Quiz</button>
+        </div>
+        <div id="statusMsg" class="status"></div>
+      </section>
+
+      <section id="quizSection" class="card">
+        <div class="section-head">
+          <h2 id="quizHeading">2. Interactive Quiz</h2>
+          <div class="action-row">
+            <button id="retakeBtn" class="btn-secondary" type="button" disabled>Retake Quiz</button>
+            <button id="saveScoreBtn" class="btn-secondary" type="button" disabled>Save Score</button>
+          </div>
+        </div>
+
+        <div class="quiz-meta">
+          <span id="progressText">Progress: 0 / 0 answered</span>
+          <span id="timerDisplay">⏱️ 00:00</span>
+          <span id="scoreDisplay">Score: 0 / 0</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+
+        <div id="quizContainer">
+          <div id="quizPlaceholder" class="empty-quiz"></div>
+        </div>
+      </section>
+    </main>
+
+    <section id="historySection" class="card">
+      <div class="section-head">
+        <h2>3. Recent Test Score History</h2>
+        <button id="clearHistoryBtn" class="btn-secondary" type="button">Clear History</button>
+      </div>
+      <div id="historyContainer" class="history-wrap"></div>
+    </section>
+
+    <footer id="footerText">Notes to Quiz • Cute Seasonal Study Companion</footer>
+  </div>
+
+  <script>
+    const TEXT_EXTS = [".txt", ".md", ".csv", ".srt", ".vtt"];
+    const MIME_FALLBACKS = {
+      ".pdf": "application/pdf",
+      ".mp3": "audio/mpeg",
+      ".wav": "audio/wav",
+      ".m4a": "audio/mp4",
+      ".ogg": "audio/ogg",
+      ".aac": "audio/aac",
+      ".mp4": "video/mp4",
+      ".webm": "video/webm",
+      ".mov": "video/quicktime",
+      ".mkv": "video/x-matroska",
+    };
+
+    const SAMPLE_NOTES =
+      "Photosynthesis is the process by which green plants, algae, and some bacteria convert light energy into chemical energy stored as glucose. " +
+      "It takes place inside chloroplasts, which contain the green pigment chlorophyll. Chlorophyll absorbs red and blue wavelengths of light and reflects green light. " +
+      "Photosynthesis has two main stages: the light-dependent reactions in the thylakoid membranes (which split water, release oxygen gas, and produce ATP and NADPH) " +
+      "and the Calvin cycle in the stroma (which uses ATP, NADPH, and carbon dioxide to synthesize glucose). " +
+      "The overall chemical equation is 6 CO2 + 6 H2O + light energy -> C6H12O6 + 6 O2.";
+
+    const SEASON_CONFIG = {
+      spring: {
+        badge: "🌸 Spring Bloom",
+        greeting: "Have a good Spring! 🌸",
+        btnText: "🌸 Generate Spring Quiz",
+        quizHeading: "🌷 2. Spring Quiz Time",
+        placeholder: "🌸 Paste your notes, video transcript, or link on the left (or click Load Sample Notes) and click Generate Spring Quiz!",
+        footer: "🌸 Notes to Quiz • Spring Bloom Edition",
+        particles: ["🌸", "🌷", "🌼", "🦋", "✨"],
+      },
+      summer: {
+        badge: "☀️ Sunny Summer",
+        greeting: "Have a good Summer! ☀️",
+        btnText: "☀️ Generate Summer Quiz",
+        quizHeading: "🌻 2. Sunny Quiz Time",
+        placeholder: "☀️ Paste your notes, video transcript, or link on the left (or click Load Sample Notes) and click Generate Summer Quiz!",
+        footer: "☀️ Notes to Quiz • Sunny Summer Edition",
+        particles: ["☀️", "🌻", "🍦", "🌊", "✨"],
+      },
+      autumn: {
+        badge: "🍁 Cozy Autumn",
+        greeting: "Have a good Autumn! 🍁",
+        btnText: "🍁 Generate Autumn Quiz",
+        quizHeading: "🍂 2. Cozy Quiz Time",
+        placeholder: "🍁 Paste your notes, video transcript, or link on the left (or click Load Sample Notes) and click Generate Autumn Quiz!",
+        footer: "🍁 Notes to Quiz • Cozy Autumn Edition",
+        particles: ["🍁", "🍂", "☕", "🌰", "✨"],
+      },
+      christmas: {
+        badge: "🎄 Cozy Christmas",
+        greeting: "Have a good Christmas! 🎄",
+        btnText: "🎄 Generate Holiday Quiz",
+        quizHeading: "🎁 2. Christmas Quiz Time",
+        placeholder: "🎄 Paste your notes, video transcript, or link on the left (or click Load Sample Notes) and click Generate Holiday Quiz!",
+        footer: "🎄 Notes to Quiz • Cozy Christmas Edition",
+        particles: ["🎄", "❄️", "🎁", "⭐", "🔔"],
+      },
+      winter: {
+        badge: "❄️ Frosty Winter",
+        greeting: "Have a good Winter! ❄️",
+        btnText: "❄️ Generate Winter Quiz",
+        quizHeading: "☃️ 2. Winter Quiz Time",
+        placeholder: "❄️ Paste your notes, video transcript, or link on the left (or click Load Sample Notes) and click Generate Winter Quiz!",
+        footer: "❄️ Notes to Quiz • Frosty Winter Edition",
+        particles: ["❄️", "☃️", "✨", "🧣"],
+      },
+    };
+
+    const seasonalLayer = document.getElementById("seasonalLayer");
+    const seasonBadge = document.getElementById("seasonBadge");
+    const seasonGreeting = document.getElementById("seasonGreeting");
+    const seasonSelect = document.getElementById("seasonSelect");
+    const quizHeading = document.getElementById("quizHeading");
+    const footerText = document.getElementById("footerText");
+    const themeToggle = document.getElementById("themeToggle");
+    const GEMINI_API_KEY = "AIzaSyYourActualKeyHere";
+    const notesInput = document.getElementById("notesInput");
+    const videoUrlInput = document.getElementById("videoUrl");
+    const fileInput = document.getElementById("fileInput");
+    const questionCountSelect = document.getElementById("questionCount");
+    const difficultySelect = document.getElementById("difficultySelect");
+    const sampleNotesBtn = document.getElementById("sampleNotesBtn");
+    const generateBtn = document.getElementById("generateBtn");
+    const statusMsg = document.getElementById("statusMsg");
+    const quizSection = document.getElementById("quizSection");
+    const quizContainer = document.getElementById("quizContainer");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const timerDisplay = document.getElementById("timerDisplay");
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const retakeBtn = document.getElementById("retakeBtn");
+    const saveScoreBtn = document.getElementById("saveScoreBtn");
+    const historyContainer = document.getElementById("historyContainer");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+    const statTaken = document.getElementById("statTaken");
+    const statAverage = document.getElementById("statAverage");
+    const statBest = document.getElementById("statBest");
+
+    let currentQuiz = null;
+    let answeredCount = 0;
+    let correctCount = 0;
+    let scoreSavedForCurrentQuiz = false;
+    let timerInterval = null;
+    let elapsedSeconds = 0;
+
+    function detectCurrentSeason() {
+      const month = new Date().getMonth();
+      if (month === 11) return "christmas";
+      if (month === 0 || month === 1) return "winter";
+      if (month >= 2 && month <= 4) return "spring";
+      if (month >= 5 && month <= 7) return "summer";
+      return "autumn";
+    }
+
+    function renderSeasonalParticles(icons) {
+      seasonalLayer.innerHTML = "";
+      const count = 24;
+      for (let i = 0; i < count; i += 1) {
+        const span = document.createElement("span");
+        span.className = "season-particle";
+        span.textContent = icons[i % icons.length];
+        span.style.left = `${(i * 4.2 + (i % 3) * 1.7) % 98}%`;
+        span.style.fontSize = `${15 + (i % 4) * 5}px`;
+        span.style.animationDuration = `${8.5 + (i % 6) * 2.1}s`;
+        span.style.animationDelay = `${-(i * 1.1)}s`;
+        seasonalLayer.appendChild(span);
+      }
+    }
+
+    function applySeason(choice) {
+      localStorage.setItem("quiz_season_choice", choice);
+      const activeSeason = choice === "auto" ? detectCurrentSeason() : choice;
+      const cfg = SEASON_CONFIG[activeSeason] || SEASON_CONFIG.summer;
+
+      document.documentElement.setAttribute("data-season", activeSeason);
+      seasonBadge.textContent = cfg.badge;
+      seasonGreeting.textContent = cfg.greeting;
+      generateBtn.textContent = cfg.btnText;
+      quizHeading.textContent = cfg.quizHeading;
+      footerText.textContent = cfg.footer;
+
+      const placeholderEl = document.getElementById("quizPlaceholder");
+      if (placeholderEl) {
+        placeholderEl.textContent = cfg.placeholder;
+      }
+
+      renderSeasonalParticles(cfg.particles);
+    }
+
+    const savedSeasonChoice = localStorage.getItem("quiz_season_choice") || "auto";
+    seasonSelect.value = savedSeasonChoice;
+    applySeason(savedSeasonChoice);
+    seasonSelect.addEventListener("change", () => applySeason(seasonSelect.value));
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("quiz_theme", theme);
+      themeToggle.textContent = theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+    }
+
+    applyTheme(localStorage.getItem("quiz_theme") || "light");
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    sampleNotesBtn.addEventListener("click", () => {
+      notesInput.value = SAMPLE_NOTES;
+      statusMsg.className = "status";
+      statusMsg.textContent = "Sample notes loaded! Click Generate Quiz to try it out.";
+    });
+
+    function formatTime(sec) {
+      const mins = String(Math.floor(sec / 60)).padStart(2, "0");
+      const secs = String(sec % 60).padStart(2, "0");
+      return `${mins}:${secs}`;
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      elapsedSeconds = 0;
+      timerDisplay.textContent = `⏱️ ${formatTime(elapsedSeconds)}`;
+      timerInterval = setInterval(() => {
+        elapsedSeconds += 1;
+        timerDisplay.textContent = `⏱️ ${formatTime(elapsedSeconds)}`;
+      }, 1000);
+    }
+
+    function getHistory() {
+      try {
+        return JSON.parse(localStorage.getItem("quiz_score_history") || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveToHistory(entry) {
+      const history = getHistory();
+      history.unshift(entry);
+      localStorage.setItem("quiz_score_history", JSON.stringify(history.slice(0, 25)));
+      renderHistory();
+    }
+
+    function updateSummaryStats(history) {
+      const taken = history.length;
+      statTaken.textContent = String(taken);
+      if (!taken) {
+        statAverage.textContent = "0%";
+        statBest.textContent = "0%";
+        return;
+      }
+      const totalPct = history.reduce((sum, item) => sum + Number(item.percent || 0), 0);
+      const bestPct = Math.max(...history.map((item) => Number(item.percent || 0)));
+      statAverage.textContent = `${Math.round(totalPct / taken)}%`;
+      statBest.textContent = `${bestPct}%`;
+    }
+
+    function renderHistory() {
+      const history = getHistory();
+      updateSummaryStats(history);
+      historyContainer.innerHTML = "";
+      if (!history.length) {
+        const empty = document.createElement("p");
+        empty.className = "muted";
+        empty.textContent = "No previous quiz attempts recorded yet.";
+        historyContainer.appendChild(empty);
+        return;
+      }
+
+      const table = document.createElement("table");
+      const thead = document.createElement("thead");
+      const headerRow = document.createElement("tr");
+      ["Date", "Source", "Difficulty", "Score", "Percentage", "Time"].forEach((col) => {
+        const th = document.createElement("th");
+        th.textContent = col;
+        headerRow.appendChild(th);
+      });
+      thead.appendChild(headerRow);
+      table.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+      history.forEach((item) => {
+        const tr = document.createElement("tr");
+        [
+          item.date,
+          item.source,
+          item.difficulty || "Medium",
+          `${item.score} / ${item.total}`,
+          `${item.percent}%`,
+          item.duration || "—",
+        ].forEach((val) => {
+          const td = document.createElement("td");
+          td.textContent = val;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      historyContainer.appendChild(table);
+    }
+
+    clearHistoryBtn.addEventListener("click", () => {
+      localStorage.removeItem("quiz_score_history");
+      renderHistory();
+    });
+
+    function updateQuizMeta() {
+      const total = currentQuiz ? currentQuiz.questions.length : 0;
+      scoreDisplay.textContent = `Score: ${correctCount} / ${total}`;
+      progressText.textContent = `Progress: ${answeredCount} / ${total} answered`;
+      const pct = total ? Math.round((answeredCount / total) * 100) : 0;
+      progressFill.style.width = `${pct}%`;
+    }
+
+    function recordCurrentScore() {
+      if (!currentQuiz || scoreSavedForCurrentQuiz || answeredCount === 0) return;
+      stopTimer();
+      const total = currentQuiz.questions.length;
+      const percent = Math.round((correctCount / total) * 100);
+      saveToHistory({
+        date: new Date().toLocaleString(),
+        source: currentQuiz.source || "Notes",
+        difficulty: currentQuiz.difficulty || "Medium",
+        score: correctCount,
+        total,
+        percent,
+        duration: formatTime(elapsedSeconds),
+      });
+      scoreSavedForCurrentQuiz = true;
+      saveScoreBtn.disabled = true;
+      saveScoreBtn.textContent = "Saved";
+    }
+
+    saveScoreBtn.addEventListener("click", recordCurrentScore);
+    retakeBtn.addEventListener("click", () => {
+      if (currentQuiz) renderQuiz(currentQuiz);
+    });
+
+    function renderQuiz(quiz) {
+      currentQuiz = quiz;
+      answeredCount = 0;
+      correctCount = 0;
+      scoreSavedForCurrentQuiz = false;
+      saveScoreBtn.disabled = false;
+      saveScoreBtn.textContent = "Save Score";
+      retakeBtn.disabled = false;
+      updateQuizMeta();
+      startTimer();
+
+      quizContainer.innerHTML = "";
+
+      quiz.questions.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+
+        const title = document.createElement("div");
+        title.style.fontWeight = "700";
+        title.textContent = `Q${idx + 1}. ${q.question}`;
+        card.appendChild(title);
+
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "options";
+
+        const optionLabels = [];
+        q.options.forEach((optText) => {
+          const label = document.createElement("label");
+          label.className = "option-label";
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = `question_${idx}`;
+          radio.value = optText;
+
+          const span = document.createElement("span");
+          span.textContent = optText;
+
+          label.appendChild(radio);
+          label.appendChild(span);
+          optionsDiv.appendChild(label);
+          optionLabels.push({ label, radio, optText });
+        });
+        card.appendChild(optionsDiv);
+
+        const submitBtn = document.createElement("button");
+        submitBtn.type = "button";
+        submitBtn.className = "btn-primary";
+        submitBtn.textContent = "Submit Answer";
+        card.appendChild(submitBtn);
+
+        const feedback = document.createElement("div");
+        feedback.className = "feedback";
+        feedback.hidden = true;
+        card.appendChild(feedback);
+
+        submitBtn.addEventListener("click", () => {
+          const selected = optionLabels.find((o) => o.radio.checked);
+          if (!selected) {
+            feedback.hidden = false;
+            feedback.textContent = "Please select an option before submitting.";
+            return;
+          }
+
+          submitBtn.disabled = true;
+          optionLabels.forEach((o) => {
+            o.radio.disabled = true;
+            if (o.optText === q.correct_answer) {
+              o.label.classList.add("correct");
+            } else if (o.radio.checked && o.optText !== q.correct_answer) {
+              o.label.classList.add("wrong");
+            }
+          });
+
+          const isCorrect = selected.optText === q.correct_answer;
+          answeredCount += 1;
+          if (isCorrect) correctCount += 1;
+          updateQuizMeta();
+
+          feedback.hidden = false;
+          feedback.innerHTML = "";
+          const resultLine = document.createElement("div");
+          resultLine.style.fontWeight = "700";
+          resultLine.textContent = isCorrect
+            ? "✨ Correct!"
+            : `Incorrect. Correct Answer: ${q.correct_answer}`;
+
+          const expLine = document.createElement("div");
+          expLine.style.marginTop = "4px";
+          expLine.textContent = `Explanation: ${q.explanation}`;
+
+          feedback.appendChild(resultLine);
+          feedback.appendChild(expLine);
+
+          if (answeredCount === quiz.questions.length) {
+            recordCurrentScore();
+          }
+        });
+
+        quizContainer.appendChild(card);
+      });
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(",")[1]);
+        reader.onerror = () => reject(new Error("Failed to read uploaded file."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function getExtension(filename) {
+      const idx = filename.lastIndexOf(".");
+      return idx >= 0 ? filename.slice(idx).toLowerCase() : "";
+    }
+
+    function isYouTubeUrl(url) {
+      return /(?:youtube\.com|youtu\.be)/i.test(url);
+    }
+
+    generateBtn.addEventListener("click", async () => {
+      const apiKey = GEMINI_API_KEY.trim();
+      const notes = notesInput.value.trim();
+      const videoUrl = videoUrlInput.value.trim();
+      const file = fileInput.files[0];
+      const questionCount = questionCountSelect.value;
+      const difficulty = difficultySelect.value;
+
+      statusMsg.className = "status";
+      if (!apiKey) {
+        statusMsg.className = "status error";
+        statusMsg.textContent = "Please enter your Gemini API key.";
+        return;
+      }
+      if (!notes && !videoUrl && !file) {
+        statusMsg.className = "status error";
+        statusMsg.textContent = "Please paste notes/transcript, enter a video URL, or upload a file.";
+        return;
+      }
+
+      statusMsg.textContent = "Creating your cute quiz...";
+      generateBtn.disabled = true;
+
+      try {
+        const parts = [
+          {
+            text:
+              `Generate a ${difficulty}-difficulty multiple-choice quiz with exactly ${questionCount} questions based strictly on the provided ` +
+              "notes, transcript, or video/audio content. Each question must have 4 options, an exact " +
+              "correct_answer matching one of the options, and a short explanation.",
+          },
+        ];
+        const sourceLabels = [];
+
+        if (notes) {
+          sourceLabels.push("Notes / Transcript");
+          parts.push({ text: `Study Material:\n${notes}` });
+        }
+
+        if (videoUrl) {
+          if (isYouTubeUrl(videoUrl)) {
+            sourceLabels.push("YouTube URL");
+            parts.push({
+              fileData: {
+                fileUri: videoUrl,
+                mimeType: "video/*",
+              },
+            });
+          } else {
+            sourceLabels.push("Video/Media URL");
+            parts.push({
+              fileData: {
+                fileUri: videoUrl,
+              },
+            });
+          }
+        }
+
+        if (file) {
+          sourceLabels.push(file.name);
+          const ext = getExtension(file.name);
+          if (TEXT_EXTS.includes(ext)) {
+            const text = await file.text();
+            parts.push({ text: `Uploaded File (${file.name}):\n${text}` });
+          } else {
+            if (file.size > 18 * 1024 * 1024) {
+              throw new Error("Files over 18 MB are too large for browser-only mode. Paste a transcript instead.");
+            }
+            const mimeType = file.type || MIME_FALLBACKS[ext] || "application/octet-stream";
+            const base64Data = await fileToBase64(file);
+            parts.push({
+              inlineData: {
+                mimeType,
+                data: base64Data,
+              },
+            });
+          }
+        }
+
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts }],
+            generationConfig: {
+              responseMimeType: "application/json",
+              responseSchema: {
+                type: "OBJECT",
+                properties: {
+                  questions: {
+                    type: "ARRAY",
+                    items: {
+                      type: "OBJECT",
+                      properties: {
+                        question: { type: "STRING" },
+                        options: {
+                          type: "ARRAY",
+                          items: { type: "STRING" },
+                        },
+                        correct_answer: { type: "STRING" },
+                        explanation: { type: "STRING" },
+                      },
+                      required: ["question", "options", "correct_answer", "explanation"],
+                    },
+                  },
+                },
+                required: ["questions"],
+              },
+            },
+          }),
+        });
+
+        const payload = await res.json();
+        if (!res.ok) {
+          throw new Error(payload.error?.message || "Gemini API request failed.");
+        }
+
+        const rawJson = payload.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawJson) {
+          throw new Error("No quiz content was returned by the model.");
+        }
+
+        const quizData = JSON.parse(rawJson);
+        quizData.source = sourceLabels.join(", ");
+        quizData.difficulty = difficulty;
+        statusMsg.textContent = "";
+        renderQuiz(quizData);
+        quizSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (err) {
+        statusMsg.className = "status error";
+        statusMsg.textContent = err.message;
+      } finally {
+        generateBtn.disabled = false;
+      }
+    });
+
+    renderHistory();
+  </script>
+</body>
+</html>
